@@ -73,6 +73,10 @@ Today the same Lambda handlers run in `sam local start-api` against DynamoDB Loc
 
 ## How it works
 
+![Architecture of the optimisation pipeline](docs/figures/optimisation-architecture.png)
+
+The figure is also in [SVG](docs/figures/optimisation-architecture.svg) and [PDF](docs/figures/optimisation-architecture.pdf), for papers and slides. `python3 scripts/make_architecture_figure.py out.svg` regenerates it.
+
 ### The solver
 
 1. **Greedy start.** Families are seated in order of difficulty: those with the fewest legal tables first. Families with a wheelchair user come first, since they need one of the 5 step-free tables. Then families with an elder, who must not sit in the draught. Then everyone else, larger families first. Each whole family goes to the table where it adds the least cost, and accessible seats are kept for the people who need them. A family is split only if no table can hold it.

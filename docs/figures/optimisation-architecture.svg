@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 1800 1180" width="1800" height="1180">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a93a6"/></marker>
+<marker id="arrN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#24456b"/></marker>
+<marker id="arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f7a73"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b7791f"/></marker>
+<marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a8435a"/></marker>
+<marker id="arrV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a4b8a"/></marker>
+<filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#1d2433" flood-opacity="0.10"/></filter>
+</defs>
+<rect width="1800" height="1180" fill="#ffffff"/>
+<text x="40" y="52" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#1d2433" text-anchor="start" style="white-space:pre">Shaadi Seating Solver: architecture of the optimisation pipeline</text>
+<text x="40" y="80" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#5b6475" text-anchor="start" style="white-space:pre">Hard rules are constraints of the search (never penalties); every saved plan passes an independent validator. Offline planning (top) and online, on-the-day decisions (bottom).</text>
+<rect x="24" y="100" width="1752" height="742" rx="14" fill="#fbfcfd" stroke="#e3e7ee"/>
+<text x="44" y="128" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#5b6475" text-anchor="start" style="white-space:pre">I · OFFLINE PLANNING  (one solve)</text>
+<rect x="24" y="862" width="1752" height="300" rx="14" fill="#fbfcfd" stroke="#e3e7ee"/>
+<text x="44" y="890" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#5b6475" text-anchor="start" style="white-space:pre">II · ONLINE DECISIONS  (on the day)</text>
+<rect x="44" y="148" width="300" height="430" rx="10" fill="#eef3f9" stroke="#24456b" stroke-width="1.6"/>
+<circle cx="66" cy="172" r="12" fill="#24456b"/>
+<text x="66" y="177" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">1</text>
+<text x="88" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#24456b" text-anchor="start" style="white-space:pre">Problem instance</text>
+<text x="62" y="212.0" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="17" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre"><tspan font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-style="italic">E</tspan> = (G, P, T, R)</text>
+<text x="62" y="242.14" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">Guests  g ∈ G</text>
+<text x="62" y="262.02" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">   age, wheelchair (s(g) = 2 seats, else 1)</text>
+<text x="62" y="281.9" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">Parties  p ∈ P  (who came together)</text>
+<text x="62" y="301.78" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">Tables  t ∈ T  from the drawn venue</text>
+<text x="62" y="321.65999999999997" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">   capacity cₜ, floor, (x, y)</text>
+<text x="62" y="341.53999999999996" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">   zone: warm (elders) · normal · draughty</text>
+<text x="62" y="361.41999999999996" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">   accessible ⇔ step-free floor</text>
+<text x="62" y="381.29999999999995" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">Apart rules  R ⊆ G × G</text>
+<line x1="60" y1="403.17999999999995" x2="328" y2="403.17999999999995" stroke="#d5dbe6"/>
+<text x="62" y="427.17999999999995" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#24456b" text-anchor="start" style="white-space:pre">Hard constraints  (standard mode)</text>
+<text x="62" y="449.17999999999995" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">H1  every seated guest at one table</text>
+<text x="62" y="468.34999999999997" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">H2  Σ s(g) ≤ cₜ at every table</text>
+<text x="62" y="487.5199999999999" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">H3  wheelchair ⇒ accessible table</text>
+<text x="62" y="506.68999999999994" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">H4  apart pairs at different tables</text>
+<text x="62" y="525.8599999999999" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">H5  elder (≥ 70) ⇒ not draughty</text>
+<rect x="384" y="148" width="300" height="430" rx="10" fill="#f9eef1" stroke="#a8435a" stroke-width="1.6"/>
+<circle cx="406" cy="172" r="12" fill="#a8435a"/>
+<text x="406" y="177" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">2</text>
+<text x="428" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#a8435a" text-anchor="start" style="white-space:pre">Feasibility &amp; standing</text>
+<text x="402" y="210.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">Necessary conditions, with reasons:</text>
+<text x="402" y="229.17" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  Σ s(g) ≤ Σ cₜ ;  wheelchair places;</text>
+<text x="402" y="248.34" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  draught-free seats for elders;</text>
+<text x="402" y="267.51" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  apart cliques ≤ |T| ; largest party.</text>
+<path d="M534.0,314 L604.0,344 L534.0,374 L464.0,344 Z" fill="#fff" stroke="#a8435a" stroke-width="1.5"/>
+<text x="534.0" y="349" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#a8435a" text-anchor="middle" style="white-space:pre">feasible?</text>
+<text x="534.0" y="304" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6475" text-anchor="middle" style="white-space:pre" font-style="italic">yes ⇒ S = G (everyone seated)</text>
+<line x1="534.0" y1="374" x2="534.0" y2="400" stroke="#a8435a" stroke-width="1.8" marker-end="url(#arrR)"/>
+<text x="542.0" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6475" text-anchor="start" style="white-space:pre" font-style="italic">no</text>
+<rect x="398" y="402" width="272" height="168" rx="8" fill="#fff" stroke="#a8435a" stroke-dasharray="5 4"/>
+<text x="410" y="426" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#a8435a" text-anchor="start" style="white-space:pre">choose_standing(E) → S ⊆ G</text>
+<text x="410" y="450.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">greedy, each step kept only if the</text>
+<text x="410" y="468.46" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">seated set S stays feasible:</text>
+<text x="410" y="486.92" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">① wheelchair users &amp; elders,</text>
+<text x="410" y="505.38" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">    by points π(g) = age + 30·wc</text>
+<text x="410" y="523.84" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">② whole parties (partly seated first)</text>
+<text x="410" y="542.3" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">③ else members by π: youngest stand</text>
+<rect x="724" y="148" width="640" height="430" rx="10" fill="#ecf6f5" stroke="#1f7a73" stroke-width="1.6"/>
+<circle cx="746" cy="172" r="12" fill="#1f7a73"/>
+<text x="746" y="177" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">3</text>
+<text x="768" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1f7a73" text-anchor="start" style="white-space:pre">Parallel seeded search</text>
+<text x="1348" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6475" text-anchor="end" style="white-space:pre" font-style="italic">AWS Step Functions Map · K = 4 Lambda attempts</text>
+<rect x="773" y="179" width="580" height="350" rx="9" fill="#ffffff" stroke="#1f7a73" stroke-opacity="0.35"/>
+<rect x="764" y="186" width="580" height="350" rx="9" fill="#ffffff" stroke="#1f7a73" stroke-opacity="0.35"/>
+<rect x="755" y="193" width="580" height="350" rx="9" fill="#ffffff" stroke="#1f7a73" stroke-opacity="0.35"/>
+<rect x="746" y="200" width="580" height="350" rx="9" fill="#ffffff" stroke="#1f7a73" stroke-width="1.5" filter="url(#sh)"/>
+<text x="762" y="226" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f7a73" text-anchor="start" style="white-space:pre">attempt k  ·  seed σₖ = σ + k  ·  budget B seconds</text>
+<rect x="762" y="244" width="250" height="168" rx="8" fill="#f6fbfa" stroke="#1f7a73" stroke-width="1.6"/>
+<text x="776" y="268" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1f7a73" text-anchor="start" style="white-space:pre">3a  Greedy construction</text>
+<text x="776" y="292.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">most-constrained parties first:</text>
+<text x="776" y="310.176" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  wheelchair → elder → others,</text>
+<text x="776" y="328.352" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  larger first</text>
+<text x="776" y="346.528" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">each whole party → table of least</text>
+<text x="776" y="364.704" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  marginal cost (+40 per scarce</text>
+<text x="776" y="382.88" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  warm / accessible seat reserved)</text>
+<line x1="1014" y1="328" x2="1050" y2="328" stroke="#1f7a73" stroke-width="1.8" marker-end="url(#arrT)"/>
+<text x="1032.0" y="320" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5b6475" text-anchor="middle" style="white-space:pre" font-style="italic">x₀</text>
+<rect x="1052" y="244" width="258" height="168" rx="8" fill="#f6fbfa" stroke="#1f7a73" stroke-width="1.6"/>
+<text x="1066" y="268" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1f7a73" text-anchor="start" style="white-space:pre">3b  Simulated annealing</text>
+<text x="1066" y="292.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">neighbourhood N(x), mixed moves:</text>
+<rect x="1066" y="302" width="118" height="22" rx="11" fill="#fff" stroke="#1f7a73" stroke-width="1.2"/>
+<text x="1125.0" y="317.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1f7a73" text-anchor="middle" style="white-space:pre">guest move 30%</text>
+<rect x="1190" y="302" width="118" height="22" rx="11" fill="#fff" stroke="#1f7a73" stroke-width="1.2"/>
+<text x="1249.0" y="317.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1f7a73" text-anchor="middle" style="white-space:pre">guest swap 30%</text>
+<rect x="1066" y="330" width="118" height="22" rx="11" fill="#fff" stroke="#1f7a73" stroke-width="1.2"/>
+<text x="1125.0" y="345.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1f7a73" text-anchor="middle" style="white-space:pre">party move 15%</text>
+<rect x="1190" y="330" width="140" height="22" rx="11" fill="#fff" stroke="#1f7a73" stroke-width="1.2"/>
+<text x="1260.0" y="345.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1f7a73" text-anchor="middle" style="white-space:pre">party exchange 25%</text>
+<text x="1066" y="376.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">move breaking H1–H5 ⇒ rejected</text>
+<text x="1066" y="394.176" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.8" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">Δ scored on ≤ 2 tables only</text>
+<path d="M1280,414 C1280,438 1092,438 1092,416" fill="none" stroke="#1f7a73" stroke-width="1.8" marker-end="url(#arrT)"/>
+<text x="1181.0" y="453" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#1f7a73" text-anchor="middle" style="white-space:pre" font-style="italic">repeat n = 250 000 · B iterations</text>
+<rect x="762" y="472" width="548" height="68" rx="8" fill="#ecf6f5" stroke="none"/>
+<text x="776" y="498" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">Metropolis:  accept if  Δ ≤ 0  or  u &lt; e<tspan baseline-shift="super" font-size="11">−Δ / T<tspan font-size="9">k</tspan></tspan>,  u ~ U(0,1)</text>
+<text x="776" y="524" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">Geometric cooling:  Tₖ = T₀ αᵏ,  T₀ = 6.0 → T<tspan baseline-shift="sub" font-size="11">end</tspan> = 0.3</text>
+<text x="1296" y="498" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f7a73" text-anchor="end" style="white-space:pre">keep best-so-far x*</text>
+<text x="1296" y="524" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6475" text-anchor="end" style="white-space:pre" font-style="italic">deterministic per (E, σₖ, B)</text>
+<rect x="1398" y="148" width="358" height="132" rx="10" fill="#fbf4e6" stroke="#b7791f" stroke-width="1.6"/>
+<circle cx="1420" cy="172" r="12" fill="#b7791f"/>
+<text x="1420" y="177" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">4</text>
+<text x="1442" y="178" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#b7791f" text-anchor="start" style="white-space:pre">Select best attempt</text>
+<text x="1416" y="208.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">lexicographic minimum of</text>
+<text x="1416" y="227.17" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">(J, families split, −wc elders warm,</text>
+<text x="1416" y="246.34" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre"> −elders warm, split distance, k)</text>
+<rect x="1398" y="300" width="358" height="128" rx="10" fill="#fbf4e6" stroke="#b7791f" stroke-width="1.6"/>
+<circle cx="1420" cy="324" r="12" fill="#b7791f"/>
+<text x="1420" y="329" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">5</text>
+<text x="1442" y="330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#b7791f" text-anchor="start" style="white-space:pre">Independent validator</text>
+<text x="1416" y="360.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">re-checks H1–H5 from scratch,</text>
+<text x="1416" y="379.17" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">separate from the search&#x27;s state;</text>
+<text x="1416" y="398.34" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">an invalid plan is never saved</text>
+<rect x="1398" y="448" width="358" height="130" rx="10" fill="#fbf4e6" stroke="#b7791f" stroke-width="1.6"/>
+<circle cx="1420" cy="472" r="12" fill="#b7791f"/>
+<text x="1420" y="477" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">6</text>
+<text x="1442" y="478" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#b7791f" text-anchor="start" style="white-space:pre">Versioned plan</text>
+<text x="1416" y="508.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">assignment x*: G∖Standing → T</text>
+<text x="1416" y="527.17" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">+ standing list, metrics, version</text>
+<text x="1416" y="546.34" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">DynamoDB, conditional write</text>
+<line x1="1577.0" y1="281" x2="1577.0" y2="298" stroke="#b7791f" stroke-width="1.8" marker-end="url(#arrA)"/>
+<line x1="1577.0" y1="429" x2="1577.0" y2="446" stroke="#b7791f" stroke-width="1.8" marker-end="url(#arrA)"/>
+<line x1="346" y1="363" x2="380" y2="363" stroke="#24456b" stroke-width="1.8" marker-end="url(#arrN)"/>
+<text x="363.0" y="355" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5b6475" text-anchor="middle" style="white-space:pre" font-style="italic">E</text>
+<line x1="686" y1="363" x2="720" y2="363" stroke="#a8435a" stroke-width="1.8" marker-end="url(#arrR)"/>
+<text x="703.0" y="355" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5b6475" text-anchor="middle" style="white-space:pre" font-style="italic">E[S]</text>
+<line x1="1366" y1="214" x2="1394" y2="214" stroke="#1f7a73" stroke-width="1.8" marker-end="url(#arrT)"/>
+<rect x="44" y="604" width="1712" height="222" rx="10" fill="#f2f0f8" stroke="#5a4b8a" stroke-width="1.6"/>
+<circle cx="66" cy="628" r="12" fill="#5a4b8a"/>
+<text x="66" y="633" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">Σ</text>
+<text x="88" y="634" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#5a4b8a" text-anchor="start" style="white-space:pre">Soft objective  J(x)  — minimised over valid plans x</text>
+<text x="74" y="682" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="22" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre" font-style="italic">J(x)  =</text>
+<text x="174" y="682" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#5a4b8a" text-anchor="start" style="white-space:pre">elder warmth</text>
+<text x="174" y="712" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">Σ  40 · π<tspan baseline-shift="sub" font-size="11">e</tspan>(g)   over elders at a</text>
+<text x="174" y="736" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">         normal table  (warm: 0)</text>
+<text x="174" y="760" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">π<tspan baseline-shift="sub" font-size="11">e</tspan>(g) = 1 + ⌊(age − 70) / 5⌋</text>
+<text x="564" y="682" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#5a4b8a" text-anchor="start" style="white-space:pre">+  family cohesion</text>
+<text x="564" y="712" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">Σ  w<tspan baseline-shift="sub" font-size="11">split</tspan> · ( |tables(p)| − 1 )</text>
+<text x="564" y="736" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">w<tspan baseline-shift="sub" font-size="11">split</tspan> = 60  (1000 with keepGroups:</text>
+<text x="564" y="760" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  split only when no table holds p)</text>
+<text x="974" y="682" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#5a4b8a" text-anchor="start" style="white-space:pre">+  seat balance</text>
+<text x="974" y="712" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">2 · ( Σ load(t)²  −  L* )</text>
+<text x="974" y="736" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">L* = (N − r) q² + r (q + 1)²,</text>
+<text x="974" y="760" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">q, r = divmod(S, N)  → 0 when most even</text>
+<text x="1374" y="682" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#5a4b8a" text-anchor="start" style="white-space:pre">incremental Δ</text>
+<text x="1374" y="712" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">a move of k seats A → B:</text>
+<text x="1374" y="736" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">Δ = 2·[(ℓ<tspan baseline-shift="sub" font-size="11">A</tspan> − k)² + (ℓ<tspan baseline-shift="sub" font-size="11">B</tspan> + k)²</text>
+<text x="1374" y="760" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="15" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">       − ℓ<tspan baseline-shift="sub" font-size="11">A</tspan>² − ℓ<tspan baseline-shift="sub" font-size="11">B</tspan>²]  (+ local terms)</text>
+<text x="74" y="804" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#5b6475" text-anchor="start" style="white-space:pre" font-style="italic">Late-RSVP repair adds 8 per moved seated guest inside the search, and ranks repaired plans lexicographically: (protected guests moved, family kept on 1 / 2 close tables, guests moved, J).</text>
+<rect x="44" y="910" width="260" height="230" rx="10" fill="#eef3f9" stroke="#24456b" stroke-width="1.6"/>
+<circle cx="66" cy="934" r="12" fill="#24456b"/>
+<text x="66" y="939" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">7</text>
+<text x="88" y="940" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#24456b" text-anchor="start" style="white-space:pre">Triggers</text>
+<text x="62" y="974.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">• a seated guest is</text>
+<text x="62" y="993.17" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">   marked “not coming”</text>
+<text x="62" y="1012.34" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">• a person asks for a seat</text>
+<text x="62" y="1031.51" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">   via the public join link:</text>
+<text x="62" y="1050.68" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">   name, age, wheelchair,</text>
+<text x="62" y="1069.85" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">   “who did you come with?”</text>
+<text x="62" y="1089.02" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">• a late family RSVPs</text>
+<rect x="340" y="910" width="300" height="230" rx="10" fill="#f9eef1" stroke="#a8435a" stroke-width="1.6"/>
+<circle cx="362" cy="934" r="12" fill="#a8435a"/>
+<text x="362" y="939" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">8</text>
+<text x="384" y="940" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#a8435a" text-anchor="start" style="white-space:pre">Group matching</text>
+<text x="358" y="974.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">answer → party p by normalised words:</text>
+<text x="358" y="993.17" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  1. exact party name</text>
+<text x="358" y="1012.34" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  2. a guest&#x27;s full name</text>
+<text x="358" y="1031.51" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  3. unique party containing all words</text>
+<text x="358" y="1050.68" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">ambiguous ⇒ never guessed</text>
+<text x="358" y="1069.85" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre"></text>
+<text x="358" y="1089.02" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">standing guests and requests</text>
+<text x="358" y="1108.19" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">join one waiting line L</text>
+<rect x="676" y="910" width="380" height="230" rx="10" fill="#fbf4e6" stroke="#b7791f" stroke-width="1.6"/>
+<circle cx="698" cy="934" r="12" fill="#b7791f"/>
+<text x="698" y="939" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">9</text>
+<text x="720" y="940" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#b7791f" text-anchor="start" style="white-space:pre">Priority line</text>
+<text x="694" y="980" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="17" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">π(r, t) = age</text>
+<text x="694" y="1008" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="17" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">         + 30 · [wheelchair]</text>
+<text x="694" y="1036" font-family="STIX Two Text, Cambria, Georgia, Times New Roman, serif" font-size="17" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">         + 25 · [party already at table t]</text>
+<text x="694" y="1070.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">order: π desc, then earliest request</text>
+<text x="694" y="1089.17" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">(invited standing guests first on ties)</text>
+<text x="694" y="1108.34" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">only people without a seat are ranked</text>
+<rect x="1092" y="910" width="300" height="230" rx="10" fill="#ecf6f5" stroke="#1f7a73" stroke-width="1.6"/>
+<circle cx="1114" cy="934" r="12" fill="#1f7a73"/>
+<text x="1114" y="939" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">10</text>
+<text x="1136" y="940" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1f7a73" text-anchor="start" style="white-space:pre">Seat assignment</text>
+<text x="1110" y="974.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">freed seats at table t:</text>
+<text x="1110" y="993.17" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  take first r ∈ L with s(r) ≤ free</text>
+<text x="1110" y="1012.34" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  and H3, H5 allowed at t;</text>
+<text x="1110" y="1031.51" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  a wheelchair place may seat two;</text>
+<text x="1110" y="1050.68" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  others keep their place in line</text>
+<text x="1110" y="1069.85" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">late RSVP: local repair, ≤ 6 moves,</text>
+<text x="1110" y="1089.02" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  displacement chains, then wider SA</text>
+<text x="1110" y="1108.19" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">all-or-nothing versioned save (6)</text>
+<rect x="1428" y="910" width="328" height="230" rx="10" fill="#f2f0f8" stroke="#5a4b8a" stroke-width="1.6"/>
+<circle cx="1450" cy="934" r="12" fill="#5a4b8a"/>
+<text x="1450" y="939" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" style="white-space:pre">11</text>
+<text x="1472" y="940" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#5a4b8a" text-anchor="start" style="white-space:pre">Notification</text>
+<text x="1446" y="974.0" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">seat confirmed →</text>
+<text x="1446" y="993.17" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  email via Amazon SES</text>
+<text x="1446" y="1012.34" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  WhatsApp one-tap message</text>
+<text x="1446" y="1031.51" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">  status on their own join page</text>
+<text x="1446" y="1050.68" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre"></text>
+<text x="1446" y="1069.85" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">at most 3 emails per request;</text>
+<text x="1446" y="1089.02" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#1d2433" text-anchor="start" style="white-space:pre">a failed email never undoes a seat</text>
+<line x1="304" y1="1035" x2="338" y2="1035" stroke="#24456b" stroke-width="1.8" marker-end="url(#arrN)"/>
+<line x1="640" y1="1035" x2="674" y2="1035" stroke="#a8435a" stroke-width="1.8" marker-end="url(#arrR)"/>
+<line x1="1056" y1="1035" x2="1090" y2="1035" stroke="#b7791f" stroke-width="1.8" marker-end="url(#arrA)"/>
+<line x1="1392" y1="1035" x2="1426" y2="1035" stroke="#1f7a73" stroke-width="1.8" marker-end="url(#arrT)"/>
+<path d="M1716,579 L1716,596" fill="none" stroke="#b7791f" stroke-width="1.8" stroke-dasharray="5 4"/>
+<path d="M1716,828 L1716,904" fill="none" stroke="#b7791f" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrA)"/>
+<text x="1704" y="892" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5b6475" text-anchor="end" style="white-space:pre" font-style="italic">current plan version</text>
+</svg>
